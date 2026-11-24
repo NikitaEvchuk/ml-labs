@@ -1,0 +1,50 @@
+seed: 42
+
+data:
+  dataset: FashionMNIST
+  root: lab03/src/data
+  download: true
+  train_size: 55000
+  val_size: 5000
+  batch_size: 256
+  eval_batch_size: 256
+
+checkpoints:
+  baseline: lab07/results/checkpoints/baseline_oversized_best.pt
+  pruned_structured: lab07/results/checkpoints/pruned_structured_50.pt
+  pruned_unstructured: lab07/results/checkpoints/pruned_global_90.pt
+  distilled: lab07/results/checkpoints/student_distilled_best.pt
+
+baseline:
+  channels: [24, 48, 160]
+  fc_hidden: 640
+  num_classes: 10
+
+distilled:
+  conv_channels: [16, 32]
+  fc_hidden: 60
+  num_classes: 10
+
+manual_quantization:
+  target_tensor: features.6.weight
+  bit_widths: [8, 4, 2]
+
+quantization:
+  backend: auto  # fbgemm on Intel/AMD x86_64, qnnpack on Apple Silicon arm64
+  calibration_samples: 500
+  calibration_batch_size: 50
+
+onnx:
+  opset_version: 17
+  tolerance: 1.0e-4
+
+benchmark:
+  warmup_single: 50
+  iters_single: 400
+  warmup_batch: 15
+  iters_batch: 60
+  latency_batch_size: 128
+
+paths:
+  results_dir: lab08/results
+  checkpoints_dir: lab08/results/checkpoints

@@ -1,0 +1,187 @@
+{
+  "system": {
+    "backend": "fbgemm",
+    "active_engine": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ],
+    "os": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "torch_version": "2.3.1+cpu",
+    "num_threads": 6,
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.27
+  },
+  "qconfig": "QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=True){}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){})",
+  "fused_blocks": [
+    "features.0+1 (Conv+ReLU)",
+    "features.3+4 (Conv+ReLU)",
+    "features.6+7 (Conv+ReLU)",
+    "classifier.1+2 (Linear+ReLU)"
+  ],
+  "calibration_stats": {
+    "n_samples": 500,
+    "seed": 42,
+    "class_counts": {
+      "0": 57,
+      "1": 49,
+      "2": 39,
+      "3": 49,
+      "4": 36,
+      "5": 69,
+      "6": 44,
+      "7": 56,
+      "8": 50,
+      "9": 51
+    },
+    "input_mean": -0.05108896270394325,
+    "input_std": 0.9717290997505188,
+    "input_min": -0.8101983666419983,
+    "input_max": 2.022662878036499
+  },
+  "fp32_baseline": {
+    "test_acc": 91.69,
+    "test_loss": 0.23201555161476134,
+    "checkpoint_path": "C:\\Users\\nikit\\Documents\\repo\\lab08\\results\\checkpoints\\baseline_fp32.pt",
+    "size_bytes": 4038412,
+    "size_kb": 3943.76171875,
+    "size_mb": 3.851329803466797,
+    "latency": {
+      "single_mean_ms": 0.7157090000214339,
+      "single_p50_ms": 0.7176499998422514,
+      "single_p95_ms": 0.7751599995572177,
+      "single_std_ms": 0.05315023253114553,
+      "batch_size": 128,
+      "batch_mean_ms": 21.101271666627024,
+      "batch_p50_ms": 20.98535000004631,
+      "batch_p95_ms": 22.89598000006663,
+      "batch_throughput_samples_s": 6065.985122708977
+    }
+  },
+  "static_quantized": {
+    "test_acc": 91.67,
+    "test_loss": 0.23176445775032042,
+    "acc_delta_vs_baseline": -0.01999999999999602,
+    "size_compression_ratio": 3.8984046938259356,
+    "single_speedup_p50": 1.1481481477978523,
+    "batch_speedup_mean": 2.550232216241335,
+    "checkpoint_path": "C:\\Users\\nikit\\Documents\\repo\\lab08\\results\\checkpoints\\baseline_static_int8.pt",
+    "size_bytes": 1035914,
+    "size_kb": 1011.634765625,
+    "size_mb": 0.9879245758056641,
+    "latency": {
+      "single_mean_ms": 0.6044907499995134,
+      "single_p50_ms": 0.6250500000533066,
+      "single_p95_ms": 0.7400899994991049,
+      "single_std_ms": 0.1875988608572695,
+      "batch_size": 128,
+      "batch_mean_ms": 8.27425500009061,
+      "batch_p50_ms": 7.858049999867944,
+      "batch_p95_ms": 11.02896999950644,
+      "batch_throughput_samples_s": 15469.67068317308
+    },
+    "layers": [
+      {
+        "name": "quant",
+        "type": "Quantize"
+      },
+      {
+        "name": "features.0",
+        "type": "ConvReLU2d"
+      },
+      {
+        "name": "features.1",
+        "type": "Identity"
+      },
+      {
+        "name": "features.2",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "features.3",
+        "type": "ConvReLU2d"
+      },
+      {
+        "name": "features.4",
+        "type": "Identity"
+      },
+      {
+        "name": "features.5",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "features.6",
+        "type": "ConvReLU2d"
+      },
+      {
+        "name": "features.7",
+        "type": "Identity"
+      },
+      {
+        "name": "features.8",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "classifier.0",
+        "type": "Flatten"
+      },
+      {
+        "name": "classifier.1._packed_params",
+        "type": "LinearPackedParams"
+      },
+      {
+        "name": "classifier.2",
+        "type": "Identity"
+      },
+      {
+        "name": "classifier.3._packed_params",
+        "type": "LinearPackedParams"
+      },
+      {
+        "name": "dequant",
+        "type": "DeQuantize"
+      }
+    ]
+  },
+  "calibration_ablation": [
+    {
+      "key": "fp32_baseline",
+      "label": "FP32 Baseline\n(No Quant)",
+      "test_acc": 91.69,
+      "test_loss": 0.23201555161476134,
+      "acc_delta_vs_fp32": 0.0
+    },
+    {
+      "key": "representative_500",
+      "label": "Representative\n500 Train Imgs",
+      "test_acc": 91.67,
+      "test_loss": 0.23176445775032042,
+      "acc_delta_vs_fp32": -0.01999999999999602
+    },
+    {
+      "key": "single_class_500",
+      "label": "Single-Class\n(Class 0 Only)",
+      "test_acc": 91.69,
+      "test_loss": 0.23164553561210632,
+      "acc_delta_vs_fp32": 0.0
+    },
+    {
+      "key": "gaussian_noise_500",
+      "label": "Random Gaussian\nNoise N(0,1)",
+      "test_acc": 91.68,
+      "test_loss": 0.23302471089363097,
+      "acc_delta_vs_fp32": -0.009999999999990905
+    },
+    {
+      "key": "scaled_outlier_500",
+      "label": "10x Range-Shifted\nInputs",
+      "test_acc": 89.95,
+      "test_loss": 0.27812820873260496,
+      "acc_delta_vs_fp32": -1.7399999999999949
+    }
+  ]
+}

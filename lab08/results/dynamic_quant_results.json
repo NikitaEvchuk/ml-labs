@@ -1,0 +1,127 @@
+{
+  "system": {
+    "backend": "fbgemm",
+    "active_engine": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ],
+    "os": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "torch_version": "2.3.1+cpu",
+    "num_threads": 6,
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.27
+  },
+  "quantized_layer_types": [
+    "nn.Linear"
+  ],
+  "fp32_baseline": {
+    "test_acc": 91.69,
+    "test_loss": 0.23201555161476134,
+    "params": 1008586,
+    "checkpoint_path": "C:\\Users\\nikit\\Documents\\repo\\lab08\\results\\checkpoints\\baseline_fp32.pt",
+    "size_bytes": 4038412,
+    "size_kb": 3943.76171875,
+    "size_mb": 3.851329803466797,
+    "latency": {
+      "single_mean_ms": 0.7058997500030273,
+      "single_p50_ms": 0.7036000001789944,
+      "single_p95_ms": 0.7421050000175455,
+      "single_std_ms": 0.025521648135973508,
+      "batch_size": 128,
+      "batch_mean_ms": 21.20208666660801,
+      "batch_p50_ms": 20.936649999839574,
+      "batch_p95_ms": 22.886105000361567,
+      "batch_throughput_samples_s": 6037.14162727163
+    }
+  },
+  "dynamic_quantized": {
+    "test_acc": 91.75,
+    "test_loss": 0.23208333320617675,
+    "acc_delta_vs_baseline": 0.060000000000002274,
+    "size_compression_ratio": 3.2151937836374636,
+    "single_speedup_p50": 1.011428161449491,
+    "batch_speedup_mean": 1.0130754301382239,
+    "checkpoint_path": "C:\\Users\\nikit\\Documents\\repo\\lab08\\results\\checkpoints\\baseline_dynamic_int8.pt",
+    "size_bytes": 1256040,
+    "size_kb": 1226.6015625,
+    "size_mb": 1.1978530883789062,
+    "latency": {
+      "single_mean_ms": 0.6950807499924849,
+      "single_p50_ms": 0.6956499996704224,
+      "single_p95_ms": 0.7606450001730989,
+      "single_std_ms": 0.05026280488910079,
+      "batch_size": 128,
+      "batch_mean_ms": 20.928438333279093,
+      "batch_p50_ms": 20.567400000345515,
+      "batch_p95_ms": 23.550130000421632,
+      "batch_throughput_samples_s": 6116.079850853583
+    },
+    "layers": [
+      {
+        "name": "quant",
+        "type": "QuantStub"
+      },
+      {
+        "name": "features.0",
+        "type": "Conv2d"
+      },
+      {
+        "name": "features.1",
+        "type": "ReLU"
+      },
+      {
+        "name": "features.2",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "features.3",
+        "type": "Conv2d"
+      },
+      {
+        "name": "features.4",
+        "type": "ReLU"
+      },
+      {
+        "name": "features.5",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "features.6",
+        "type": "Conv2d"
+      },
+      {
+        "name": "features.7",
+        "type": "ReLU"
+      },
+      {
+        "name": "features.8",
+        "type": "MaxPool2d"
+      },
+      {
+        "name": "classifier.0",
+        "type": "Flatten"
+      },
+      {
+        "name": "classifier.1._packed_params",
+        "type": "LinearPackedParams"
+      },
+      {
+        "name": "classifier.2",
+        "type": "ReLU"
+      },
+      {
+        "name": "classifier.3._packed_params",
+        "type": "LinearPackedParams"
+      },
+      {
+        "name": "dequant",
+        "type": "DeQuantStub"
+      }
+    ]
+  }
+}

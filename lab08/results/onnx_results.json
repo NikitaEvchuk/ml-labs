@@ -1,0 +1,86 @@
+{
+  "system": {
+    "backend": "fbgemm",
+    "active_engine": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ],
+    "os": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "torch_version": "2.3.1+cpu",
+    "num_threads": 6,
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.27
+  },
+  "pytorch_fp32": {
+    "size_bytes": 4038412,
+    "size_mb": 3.851329803466797,
+    "latency": {
+      "single_mean_ms": 0.7326677499872858,
+      "single_p50_ms": 0.7160999998632178,
+      "single_p95_ms": 0.8727249999083133,
+      "single_std_ms": 0.14373482503879842,
+      "batch_size": 128,
+      "batch_mean_ms": 20.623916666621273,
+      "batch_p50_ms": 20.83154999945691,
+      "batch_p95_ms": 21.120810000093115,
+      "batch_throughput_samples_s": 6206.3865980976
+    }
+  },
+  "onnx_runtime_fp32": {
+    "onnx_path": "C:\\Users\\nikit\\Documents\\repo\\lab08\\results\\checkpoints\\baseline_oversized.onnx",
+    "onnx_version": "1.16.1",
+    "onnxruntime_version": "1.18.0",
+    "opset_version": 17,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra_op_num_threads": 6,
+    "graph_op_types": [
+      "Conv",
+      "Relu",
+      "MaxPool",
+      "Conv",
+      "Relu",
+      "MaxPool",
+      "Conv",
+      "Relu",
+      "MaxPool",
+      "Flatten",
+      "Gemm",
+      "Relu",
+      "Gemm"
+    ],
+    "num_graph_nodes": 13,
+    "onnx_checker_passed": true,
+    "size_bytes": 4037088,
+    "size_kb": 3942.46875,
+    "size_mb": 3.850067138671875,
+    "tolerance": 0.0001,
+    "within_tolerance": true,
+    "single_sample_max_abs_diff": 1.430511474609375e-06,
+    "first_batch_max_abs_diff": 4.76837158203125e-06,
+    "full_testset_max_abs_diff": 5.7220458984375e-06,
+    "full_testset_mean_abs_diff": 6.203379097860307e-07,
+    "pytorch_test_acc": 91.69,
+    "onnxruntime_test_acc": 91.69,
+    "top1_prediction_agreement_pct": 100.0,
+    "latency": {
+      "single_mean_ms": 0.17639700001382153,
+      "single_p50_ms": 0.17500000012660166,
+      "single_p95_ms": 0.1994400003695773,
+      "single_std_ms": 0.011585613550253752,
+      "batch_size": 128,
+      "batch_mean_ms": 8.981630000016594,
+      "batch_p50_ms": 8.985850000044593,
+      "batch_p95_ms": 9.24193000064406,
+      "batch_throughput_samples_s": 14251.310730876636
+    }
+  },
+  "speedup_ort_vs_pytorch_single_p50": 4.091999996258079,
+  "speedup_ort_vs_pytorch_batch_mean": 2.2962331633103537
+}
