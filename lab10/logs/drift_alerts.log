@@ -1,0 +1,2 @@
+[2026-12-08T17:07:14.677733+00:00] [OK] scenario=normal_traffic ks_stat=0.0712 p_value=2.718e-01 psi=0.0491 (thresholds: p < 0.01 or PSI > 0.2)
+[2026-12-08T17:07:15.256343+00:00] [ALERT] scenario=shifted_drift_plus_0.25 ks_stat=0.6432 p_value=1.413e-77 psi=6.9463 (thresholds: p < 0.01 or PSI > 0.2)

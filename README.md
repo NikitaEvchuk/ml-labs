@@ -11,4 +11,5 @@ System benchmarks for Machine Learning Systems.
 - `lab06/`: YAML-driven CNN training pipeline, MLflow tracking, PyTorch profiling, DataLoader worker/batch-size/LR/optimizer/gradient-accumulation/resume studies, and individual project proposal.
 - `lab07/`: Model compression via unstructured magnitude pruning (global and layer-wise), structured L2 filter pruning, dense vs. sparse storage/latency benchmarking, and knowledge distillation on FashionMNIST.
 - `lab08/`: Manual symmetric quantization (8/4/2-bit, per-tensor vs. per-channel), dynamic & static PTQ (`fbgemm`), ONNX export & numerical validation (`<1e-4`), ONNX Runtime benchmarking, and combined pruning/distillation + quantization trade-off analysis (Tasks 1–5).
+- `lab10/`: Deployment and MLOps — FastAPI ONNX inference service, pytest unit/API/regression tests, Locust load testing, GitHub Actions CI, request logging, and drift detection.
 - `requirements.txt`: Pinned dependencies for reproducible runs.

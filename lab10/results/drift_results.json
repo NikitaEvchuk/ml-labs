@@ -1,0 +1,23 @@
+{
+  "total_logged_requests": 400,
+  "normal": {
+    "scenario": "normal_traffic",
+    "n_recent": 200,
+    "ref_mean": 0.2861,
+    "recent_mean": 0.295,
+    "ks_stat": 0.0712,
+    "p_value": 0.27177445486001367,
+    "psi": 0.0491,
+    "alert": false
+  },
+  "drifted": {
+    "scenario": "shifted_drift_plus_0.25",
+    "n_recent": 200,
+    "ref_mean": 0.2861,
+    "recent_mean": 0.5225,
+    "ks_stat": 0.6432,
+    "p_value": 1.4129666993995407e-77,
+    "psi": 6.9463,
+    "alert": true
+  }
+}
